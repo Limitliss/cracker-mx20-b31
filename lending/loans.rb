@@ -16,7 +16,7 @@ module Loans
   # Renew for a positive term starting after the later of today and
   # the previous due date. Return the new due date.
   def extend_due(today, due, term)
-    due + term
+    [today, due].max + term
   end
 
   # Service desk open on weekdays 0..4, closed 5..6. Day zero is Monday.
