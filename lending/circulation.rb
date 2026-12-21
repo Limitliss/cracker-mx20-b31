@@ -10,7 +10,15 @@ module Circulation
   # Return a list of all requested book IDs missing from stock.
   # Each stock entry can satisfy just one request. Preserve request order.
   def missing(requests, stock)
-    requests - stock
+    remaining = stock.tally
+    requests.reject do |id|
+      if remaining.fetch(id, 0) > 0
+        remaining[id] -= 1
+        true
+      else
+        false
+      end
+    end
   end
 
   # Returns [book ID, number of loans] for the most borrowed book.
