@@ -1,0 +1,50 @@
+name: River fixture
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  parcel-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install minitest -v 5.27.0 --no-document
+      - name: Run Parcel desk regression tests
+        run: |
+          ruby -I. -e 'files = Dir["test/parcel/*_test.rb"].sort; abort "No tests found" if files.empty?; files.each { |f| require_relative f }'
+  boxoffice-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install minitest -v 5.27.0 --no-document
+      - name: Run Box Office regression tests
+        run: |
+          ruby -I. -e 'files = Dir["test/boxoffice/*_test.rb"].sort; abort "No tests found" if files.empty?; files.each { |f| require_relative f }'
+  lending-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Model a five-minute pending PR check for the notification experiment
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id && github.actor == 'clanko[bot]'
+        run: sleep 300
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install minitest -v 5.27.0 --no-document
+      - name: Run Lending regression tests
+        run: |
+          ruby -I. -e 'files = Dir["test/lending/*_test.rb"].sort; abort "No tests found" if files.empty?; files.each { |f| require_relative f }'
