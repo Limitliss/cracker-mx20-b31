@@ -21,7 +21,7 @@ module Fees
   # Refund a prepaid membership pro rata for unused months. Round to the
   # nearest cent, exact halves up. Term is positive, unused in 0..term.
   def refund(total, unused, term)
-    total / term * unused
+    (2 * total * unused + term) / (2 * term)
   end
 
   # Photocopy credit packs: 25 credits per pack, 200 cents per pack.
