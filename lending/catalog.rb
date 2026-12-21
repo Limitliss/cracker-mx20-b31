@@ -36,6 +36,6 @@ module Catalog
   # Starting at the left, weights alternate 1 and 3 including the check
   # digit. The weighted sum must be a multiple of ten.
   def checksum?(isbn)
-    isbn.chars.each_with_index.sum { |d, i| d.to_i * (i.even? ? 3 : 1) } % 10 == 0
+    isbn.chars.each_with_index.sum { |d, i| d.to_i * (i.even? ? 1 : 3) } % 10 == 0
   end
 end
