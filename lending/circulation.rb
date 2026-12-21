@@ -21,7 +21,7 @@ module Circulation
 
   # List borrowers with two or more loans, once each in ascending ID order.
   def repeat_borrowers(log)
-    log.tally.select { |_, n| n > 2 }.keys.sort
+    log.tally.select { |_, n| n >= 2 }.keys.sort
   end
 
   # Return a new list with the last occurrence of book removed (undo
