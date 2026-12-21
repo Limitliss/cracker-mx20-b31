@@ -16,7 +16,7 @@ module Circulation
   # Returns [book ID, number of loans] for the most borrowed book.
   # Break ties by smallest numeric book ID. Return nil for an empty log.
   def favourite(log)
-    log.tally.max_by { |id, count| [count, id] }
+    log.tally.max_by { |id, count| [count, -id] }
   end
 
   # List borrowers with two or more loans, once each in ascending ID order.
