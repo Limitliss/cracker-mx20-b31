@@ -29,7 +29,7 @@ module Fees
   def top_up(needed, credit)
     return 0 if credit >= needed
 
-    ((needed - credit) / 25 + 1) * 200
+    ((needed - credit + 24) / 25) * 200
   end
 
   # Return how many complete dollars remain after paying the fee.
