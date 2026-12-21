@@ -22,7 +22,7 @@ module Loans
   # Service desk open on weekdays 0..4, closed 5..6. Day zero is Monday.
   # Return the first open day on or after day.
   def desk_day(day)
-    day % 7 >= 5 ? day + 1 : day
+    day % 7 >= 5 ? day + 7 - day % 7 : day
   end
 
   # A positive reminder interval repeats every interval days after checkout.
