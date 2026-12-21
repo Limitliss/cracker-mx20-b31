@@ -15,7 +15,7 @@ module Fees
   # Late fee waiver: waive the smallest positive charge once.
   # Return the total still payable, zero for no charges.
   def waiver(charges)
-    charges.sum - (charges.min || 0)
+    charges.sum - (charges.select(&:positive?).min || 0)
   end
 
   # Refund a prepaid membership pro rata for unused months. Round to the
